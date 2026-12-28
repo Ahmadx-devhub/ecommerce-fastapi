@@ -1,5 +1,11 @@
 # 🛒 E-Commerce API
 
+## Required settings
+
+Before starting Compose, set a fresh random SECRET_KEY (at least 32 characters) and POSTGRES_PASSWORD in a local, untracked .env file. Use two separate values generated with `python -c "import secrets; print(secrets.token_hex(32))"`. Use a URL-safe database password because Compose includes it in the connection string. Existing database volumes must use the password already configured in PostgreSQL until you rotate it there too.
+
+For a local API process also set DATABASE_URL to a postgresql+asyncpg URL pointing to the running database. Keep .env out of your image and source control.
+
 A clean, intermediate-level **E-Commerce REST API** built with **FastAPI**, **SQLAlchemy (async)**, and **PostgreSQL**.
 
 Perfect project for learning and showcasing on GitHub.
@@ -73,10 +79,10 @@ ecommerce-api/
 ```bash
 # Clone the repo
 git clone <your-repo-url>
-cd ecommerce-api
+cd ecommerce-fastapi
 
 # Start services
-docker-compose up --build
+docker compose up --build
 ```
 
 API will be available at: **http://localhost:8000**  
@@ -97,15 +103,15 @@ pip install -r requirements.txt
 
 3. **Setup environment**
 ```bash
-cp .env.example .env
-# Edit .env if needed
+touch .env
+# Supply the settings listed above before starting the API
 ```
 
 4. **Start PostgreSQL** (or use Docker only for DB)
 ```bash
 docker run -d --name ecommerce_db \
   -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=password \
+  -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" \
   -e POSTGRES_DB=ecommerce \
   -p 5432:5432 postgres:16-alpine
 ```
